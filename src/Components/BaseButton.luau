@@ -92,8 +92,16 @@ return function(Scope: Fusion.Scope<any>, Props: Props)
 
 		[OnEvent "Activated"] = function()
 			if not Fusion.peek(Disabled) then
-				SoundService:PlayLocalSound(Fusion.peek(ClickSound))
+				-- end hovering state
+				if Fusion.peek(Hovering) then
+					Fusion.peek(OnHoverEnd)()
+				end
 
+				-- extra:
+				Hovering:set(false)
+				Holding:set(false)
+
+				SoundService:PlayLocalSound(Fusion.peek(ClickSound))
 				Fusion.peek(OnActivate)()
 			end
 		end,
